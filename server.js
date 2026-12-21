@@ -298,6 +298,6 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, "0.0.0.0", () => {
+server.listen(PORT, "127.0.0.1", () => {
   console.log(`SHADOW X AI running at http://localhost:${PORT}`);
 });
