@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.shadowx-secrets
+node_modules/
+*.backup
+*.before-*
+*.dashboard-backup
+*.voice-backup
+*.log
+
+# Development backups
+*.backup
+*.before-*
+*.memory-backup
+*.with-ai-search
+*.prototype-*-backup

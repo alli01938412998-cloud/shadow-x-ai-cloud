@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b18">
+<title>SHADOW X AI | JARVIS</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="app">
+
+<header class="topbar">
+  <div class="brand-mark">X</div>
+  <div>
+    <h1>SHADOW X AI</h1>
+    <p id="status">HYBRID JARVIS · ONLINE</p>
+  </div>
+  <div class="online-dot"></div>
+</header>
+
+<section class="dashboard-hero">
+  <div class="orb"><span>X</span></div>
+  <h2>SHADOW X</h2>
+  <p>PERSONAL AI ASSISTANT</p>
+  <div class="system-status">
+    <span>● SYSTEM READY</span>
+    <span>● GEMINI AI</span>
+  </div>
+</section>
+
+<section class="dashboard-section">
+  <h2>CONTROL CENTER</h2>
+  <div class="dashboard-grid">
+    <button class="dash-card" data-action="wifi">
+      <span>📶</span><strong>Wi-Fi</strong><small>Network Settings</small>
+    </button>
+    <button class="dash-card" data-action="bluetooth">
+      <span>🔵</span><strong>Bluetooth</strong><small>Device Settings</small>
+    </button>
+    <button class="dash-card" data-action="display">
+      <span>🖥️</span><strong>Display</strong><small>Screen Settings</small>
+    </button>
+    <button class="dash-card" data-action="sound">
+      <span>🔊</span><strong>Sound</strong><small>Audio Settings</small>
+    </button>
+    <button class="dash-card" data-action="battery">
+      <span>🔋</span><strong>Battery</strong><small>Battery Information</small>
+    </button>
+    <button class="dash-card" data-action="torch-on">
+      <span>🔦</span><strong>Flash ON</strong><small>Flashlight Control</small>
+    </button>
+    <button class="dash-card" data-action="torch-off">
+      <span>🌑</span><strong>Flash OFF</strong><small>Flashlight Control</small>
+    </button>
+  </div>
+  <div id="control-result" class="result-box">
+    SYSTEM READY · Select a control
+  </div>
+</section>
+
+<section class="dashboard-section">
+  <h2>AI ASSISTANT</h2>
+  <div id="chat" class="chat" aria-live="polite">
+    <article class="message assistant">
+      <div class="sender">SHADOW X</div>
+      <p>স্বাগতম! আমি তোমার AI Assistant। কী করতে পারি?</p>
+    </article>
+  </div>
+
+  <section class="voice-panel">
+    <h2>VOICE COMMAND CENTER</h2>
+    <label for="voiceSelect">VOICE SELECT</label>
+    <select id="voiceSelect"><option value="">Default voice</option></select>
+    <label for="voiceLanguage">LANGUAGE</label>
+    <select id="voiceLanguage"><option value="bn-BD">বাংলা</option><option value="en-US">English</option></select>
+    <label for="voiceRate">SPEAKING SPEED</label>
+    <input id="voiceRate" type="range" min="0.7" max="1.2" step="0.1" value="1">
+    <div class="voice-buttons">
+      <button type="button" id="voiceTestBtn">TEST VOICE</button>
+      <button type="button" id="stopVoiceBtn">STOP</button>
+    </div>
+    <label><input type="checkbox" id="autoSpeak" checked> Speak AI replies automatically</label>
+    <p id="voiceInfo">Available phone voices will appear here.</p>
+  </section>
+
+  <section class="dashboard-section" id="browser-center">
+    <h2>🌐 BROWSER CENTER</h2>
+    <form id="browser-form" class="browser-form">
+      <input id="browser-url" type="url" placeholder="https://example.com" autocomplete="url" required>
+      <button type="submit" id="browser-open">OPEN WEBSITE ↗</button>
+    </form>
+    <p id="browser-status" class="browser-status">Enter a public website URL to open it.</p>
+    <div id="browser-approval" class="browser-approval" hidden>
+      <p id="browser-approval-message">Browser action permission required.</p>
+      <button type="button" id="browser-approve">APPROVE</button>
+      <button type="button" id="browser-cancel">CANCEL</button>
+    </div>
+  </section>
+
+  <div class="quick-actions">
+    <button class="quick" data-prompt="নিজের পরিচয় দাও">পরিচয়</button>
+    <button class="quick" data-prompt="আজকের জন্য একটি পরিকল্পনা তৈরি করো">পরিকল্পনা</button>
+    <button class="quick" data-prompt="আমাকে নতুন কিছু শেখাও">শেখাও</button>
+  </div>
+
+  <form id="composer" class="composer">
+    <button type="button" id="micBtn" class="icon-btn">🎙</button>
+    <textarea id="prompt" rows="1" placeholder="Ask SHADOW X AI..."></textarea>
+    <button type="submit" id="sendBtn" class="send-btn">➤</button>
+  </form>
+</section>
+
+<footer>
+  <p>SHADOW X AI · HYBRID JARVIS</p>
+  <small>Created by Shoriful Islam</small>
+</footer>
+
+</main>
+<script src="/app.js" defer></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js")
+      .then(() => console.log("SHADOW X AI PWA ready"))
+      .catch(error => console.error("PWA registration failed:", error));
+  });
+}
+</script>
+</body>
+</html>

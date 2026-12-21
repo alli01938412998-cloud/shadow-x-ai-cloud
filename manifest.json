@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "SHADOW X AI",
+  "short_name": "SHADOW X",
+  "description": "SHADOW X AI - Hybrid JARVIS Assistant",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d1c",
+  "theme_color": "#090d1c",
+  "icons": [
+    {
+      "src": "/icons/shadow-x.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
