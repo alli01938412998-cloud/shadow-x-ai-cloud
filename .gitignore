@@ -15,3 +15,9 @@ node_modules/
 *.memory-backup
 *.with-ai-search
 *.prototype-*-backup
+
+# Android build files
+.gradle/
+**/.gradle/
+build/
+**/build/
